@@ -1,6 +1,8 @@
 
 pipeline {
     agent any
+
+    stages {
         stage('Dependency check') {
             steps {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
@@ -33,3 +35,4 @@ pipeline {
             }
         }
     }
+}
